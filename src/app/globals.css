@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-cream: #FAF8F5;
+  --color-ink: #1F2937;
+  --color-amber-light: #B45309;
+  --color-amber-dark: #F59E0B;
+}
+
+@layer base {
+  html {
+    background-color: #FAF8F5;
+    color: #1F2937;
+    scroll-behavior: smooth;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  html.dark {
+    background-color: #0F172A;
+    color: #F1F5F9;
+  }
+
+  html[lang="ar"] body {
+    font-family: var(--font-cairo), system-ui, -apple-system, sans-serif;
+  }
+
+  html[lang="en"] body {
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: inherit;
+    color: inherit;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Soft transition for surfaces when switching Light / Dark mode */
+  *,
+  *::before,
+  *::after {
+    transition-property: background-color, border-color, color;
+    transition-duration: 180ms;
+    transition-timing-function: ease;
+  }
+}
+
+/* Preserve snappy transforms and shadows on interactive elements */
+.book-card,
+.btn-interactive {
+  transition-property: transform, box-shadow, background-color, border-color, color, opacity;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle paper grain pattern for Hero backdrop */
+.hero-pattern {
+  background-image: radial-gradient(rgba(180, 83, 9, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+html.dark .hero-pattern {
+  background-image: radial-gradient(rgba(245, 158, 11, 0.09) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
